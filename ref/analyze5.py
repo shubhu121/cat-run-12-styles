@@ -37,9 +37,9 @@ sheet.save(os.path.join(ROOT, 'sheets', 'poses12.jpg'), quality=92)
 print('wrote poses12.jpg', sheet.size)
 # shadow: look at a row band below the cat in a plain style frame
 a = np.asarray(Image.open(files[7]).convert('RGB'), dtype=np.float32)
-band = a[540:600, 300:800]
+band = a[470:540, 300:800]
 d = np.abs(band - bgc.astype(np.float32)).max(axis=2) > 40
 ys, xs = np.where(d)
-print('shadow band bbox in f008: x %d-%d y %d-%d' % (xs.min() + 300, xs.max() + 300, ys.min() + 540, ys.max() + 540))
+print('shadow band bbox in f008: x %d-%d y %d-%d' % (xs.min() + 300, xs.max() + 300, ys.min() + 470, ys.max() + 470))
 cols_ = band[d]
 print('shadow mean colour', cols_.mean(axis=0).round().astype(int).tolist())
